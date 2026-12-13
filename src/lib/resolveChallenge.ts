@@ -11,7 +11,7 @@ export async function resolveChallenge(key: string) {
 
     const { challengerId, targetId } = challenge;
 
-    // cleanup
+    // Cleanup
     activeChallenges.delete(key);
     deckChoices.delete(key);
 
@@ -34,8 +34,8 @@ export async function resolveChallenge(key: string) {
     });
 
     // Create reminder timestamp - SOURCE OF TRUTH
-    const ONE_HOUR = 60 * 60 * 1000;
-    const THIRTY_SECONDS = 30 * 1000; // Testing
+    const FIFTEEN_MINUTES = 15 * 60 * 1000; // Prod
+    const THIRTY_SECONDS = 30 * 1000; // Dev
     const remindAt = new Date(Date.now() + THIRTY_SECONDS);
 
     // Store in db

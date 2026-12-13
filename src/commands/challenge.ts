@@ -41,14 +41,14 @@ export class ChallengeCommand extends Command {
         const target = interaction.options.getUser('name', true);
 
         if (challenger.id === target.id) {
-            return interaction.editReply({ content: '⚠️ You cannot challenge yourself!' });
+            return interaction.editReply({ content: '⚠️ You cannot challenge yourself.' });
         }
 
         const challengeKey = getChallengeKey(challenger.id, target.id);
 
         if (activeChallenges.has(challengeKey)) {
             return interaction.editReply({
-                content: '⚠️ There is already an active challenge between you two!'
+                content: '⚠️ There is already an active challenge between you two.'
             });
         }
 
@@ -68,20 +68,22 @@ export class ChallengeCommand extends Command {
                 .setCustomId(`challengerDeckOne-${challengeKey}`)
                 .setLabel(challengerDecks?.deckOne ?? 'Deck 1')
                 .setStyle(ButtonStyle.Primary),
-            new ButtonBuilder()
-                .setCustomId(`challengerDeckTwo-${challengeKey}`)
-                .setLabel(challengerDecks?.deckTwo ?? 'Deck 2')
-                .setStyle(ButtonStyle.Primary)
+            // Not applicable for this season
+                // new ButtonBuilder()
+            //     .setCustomId(`challengerDeckTwo-${challengeKey}`)
+            //     .setLabel(challengerDecks?.deckTwo ?? 'Deck 2')
+            //     .setStyle(ButtonStyle.Primary)
         );
         const targetRow = new ActionRowBuilder<ButtonBuilder>().addComponents(
             new ButtonBuilder()
                 .setCustomId(`targetDeckOne-${challengeKey}`)
                 .setLabel(targetDecks?.deckOne ?? 'Deck 1')
                 .setStyle(ButtonStyle.Primary),
-            new ButtonBuilder()
-                .setCustomId(`targetDeckTwo-${challengeKey}`)
-                .setLabel(targetDecks?.deckTwo ?? 'Deck 2')
-                .setStyle(ButtonStyle.Primary)
+            // Not applicable for this season
+            // new ButtonBuilder()
+            //     .setCustomId(`targetDeckTwo-${challengeKey}`)
+            //     .setLabel(targetDecks?.deckTwo ?? 'Deck 2')
+            //     .setStyle(ButtonStyle.Primary)
         );
 
         try {
@@ -98,12 +100,12 @@ export class ChallengeCommand extends Command {
             activeChallenges.delete(challengeKey);
 
             return interaction.editReply({
-                content: '⚠️ Failed to DM users!',
+                content: '⚠️ Failed to DM users.',
             });
         }
 
         await interaction.editReply({
-            content: `📣 Challenge sent to <@${target.id}> via DM!`,
+            content: `Challenge sent to <@${target.id}> via DM!`,
         });
     }
 }

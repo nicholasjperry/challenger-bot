@@ -15,7 +15,7 @@ export async function handleChallengeResponse(interaction: ButtonInteraction) {
 
     if (!challenge)
         return interaction.reply({ 
-            content: 'Challenge not found', 
+            content: 'Challenge not found.', 
             ephemeral: true 
         });
 

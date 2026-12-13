@@ -10,7 +10,7 @@ const dataPath = path.join(__dirname, '../../data/playerDecks.json');
 type PlayerDeck = {
     playerId: string;
     deckOne: string;
-    deckTwo: string;
+    // deckTwo: string; // Not applicable for this season
 };
 
 const raw = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
