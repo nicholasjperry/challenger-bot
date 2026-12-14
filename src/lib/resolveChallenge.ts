@@ -28,13 +28,13 @@ export async function resolveChallenge(key: string) {
     // Send message to #challenge-log
     await logChannel.send({
         content:
-        `🎴 Deck Choices Revealed 🎴\n` +
+        `🎴 <@${challengerId}> challenged <@${targetId}>! 🎴\n` +
         `<@${challengerId}> chose ${entry.challenger}\n` +
         `<@${targetId}> chose ${entry.target}`,
     });
 
     // Create reminder timestamp - SOURCE OF TRUTH
-    const FIFTEEN_MINUTES = 15 * 60 * 1000; // Prod
+    const THIRTY_MINUTES = 30 * 60 * 1000; // Prod
     const THIRTY_SECONDS = 30 * 1000; // Dev
     const remindAt = new Date(Date.now() + THIRTY_SECONDS);
 

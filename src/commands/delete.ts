@@ -11,7 +11,7 @@ export class DeleteCommand extends Command {
         super(context, {
             ...options,
             name: 'delete',
-            description: 'Delete all challenges in `\#challenge-log\`',
+            description: 'Delete all challenges in #challenge-log',
             requiredUserPermissions: [PermissionFlagsBits.BanMembers],
         });
     }
