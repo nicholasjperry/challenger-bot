@@ -12,7 +12,6 @@ export class DeleteCommand extends Command {
             ...options,
             name: 'delete',
             description: 'Delete all challenges in #challenge-log',
-            requiredUserPermissions: [PermissionFlagsBits.BanMembers],
         });
     }
 
@@ -29,9 +28,16 @@ export class DeleteCommand extends Command {
     }
 
     public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
+        // Delete all challenges in #challenge-log
+        if (!interaction.memberPermissions?.has(PermissionFlagsBits.BanMembers)) {
+            return interaction.reply({
+                content: 'You do not have permission to use this command.',
+                ephemeral: true,
+            });
+        }
+
         await interaction.deferReply({ ephemeral: true });
 
-        // Delete all challenges in #challenge-log
         const client = (globalThis as { client?: { guilds: { cache: Map<string, any> } } }).client;
         const guild = client?.guilds.cache.get(process.env.GUILD_ID!);
         if(!guild) return;
@@ -57,18 +63,5 @@ export class DeleteCommand extends Command {
             content: `Are you sure you want to delete all messages in \`#challenge-log\`? This action cannot be undone.`,
             components: [deleteButtonsRow],
         });
-
-        // TODO:  handleDeleteResponse(interaction)
-        // ✅ Deleted ${messages.size} message(s) in \`#challenge-log.\`
-
-        // const messages = await logChannel.messages.fetch({ limit: 100 });
-        // if (messages.size === 0)
-        //     return interaction.editReply({
-        //         content: 'No messages found in #challenge-log.',
-        //     });
-
-        // for (const message of messages.values()) {
-        //     await message.delete().catch(() => null);
-        // }
     }
 }
