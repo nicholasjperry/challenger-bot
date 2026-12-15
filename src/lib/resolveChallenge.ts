@@ -35,8 +35,8 @@ export async function resolveChallenge(key: string) {
 
     // Create reminder timestamp - SOURCE OF TRUTH
     const THIRTY_MINUTES = 30 * 60 * 1000; // Prod
-    const THIRTY_SECONDS = 30 * 1000; // Dev
-    const remindAt = new Date(Date.now() + THIRTY_SECONDS);
+    // const THIRTY_SECONDS = 30 * 1000; // Dev
+    const remindAt = new Date(Date.now() + THIRTY_MINUTES);
 
     // Store in db
     const newChallenge = await prisma.challenge.create({
